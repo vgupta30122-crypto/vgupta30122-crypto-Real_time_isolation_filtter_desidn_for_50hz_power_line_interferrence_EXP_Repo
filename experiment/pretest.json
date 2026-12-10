@@ -1,38 +1,175 @@
+
 {
   "version": 2.0,
   "questions": [
     {
-      "question": "This is a Sample Question 1?",
+      "question": "What is power-line interference?",
       "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
+        "a": "An unwanted electrical noise",
+        "b": "A useful input signal",
+        "c": "A type of digital filter",
+        "d": "A sampling technique"
       },
       "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
+        "a": "Correct. Power-line interference is unwanted electrical noise.",
+        "b": "A useful input signal is the desired signal, not interference.",
+        "c": "A digital filter is used to process signals.",
+        "d": "Sampling is the process of converting a continuous signal into discrete samples."
       },
       "correctAnswer": "a",
       "difficulty": "beginner"
     },
     {
-      "question": "This is a Sample Question 2?",
+      "question": "What is the standard power-line frequency used in India?",
       "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
+        "a": "25 Hz",
+        "b": "50 Hz",
+        "c": "60 Hz",
+        "d": "100 Hz"
       },
       "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
+        "a": "25 Hz is not the standard Indian power frequency.",
+        "b": "Correct. India's standard AC power frequency is 50 Hz.",
+        "c": "60 Hz is used in some other countries.",
+        "d": "100 Hz is commonly associated with the second harmonic of 50 Hz."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "Which filter is commonly used to remove a specific unwanted frequency?",
+      "answers": {
+        "a": "Low-pass filter",
+        "b": "High-pass filter",
+        "c": "Notch filter",
+        "d": "All-pass filter"
+      },
+      "explanations": {
+        "a": "A low-pass filter passes lower frequencies.",
+        "b": "A high-pass filter passes higher frequencies.",
+        "c": "Correct. A notch filter suppresses a narrow frequency band.",
+        "d": "An all-pass filter ideally changes phase without changing magnitude."
       },
       "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What does IIR stand for?",
+      "answers": {
+        "a": "Infinite Impulse Response",
+        "b": "Internal Input Response",
+        "c": "Integrated Impulse Ratio",
+        "d": "Infinite Input Range"
+      },
+      "explanations": {
+        "a": "Correct. IIR stands for Infinite Impulse Response.",
+        "b": "This is not the correct expansion.",
+        "c": "This is not the correct expansion.",
+        "d": "This is not the correct expansion."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is the sampling frequency?",
+      "answers": {
+        "a": "Number of samples taken per second",
+        "b": "Number of filters used",
+        "c": "Amplitude of a signal",
+        "d": "Amount of electrical noise"
+      },
+      "explanations": {
+        "a": "Correct. Sampling frequency represents samples per second.",
+        "b": "Sampling frequency does not describe the number of filters.",
+        "c": "Amplitude represents signal magnitude.",
+        "d": "Electrical noise is unwanted signal disturbance."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "According to the Nyquist criterion, the sampling frequency must be at least:",
+      "answers": {
+        "a": "Equal to the signal frequency",
+        "b": "Twice the highest signal frequency",
+        "c": "Half the signal frequency",
+        "d": "Zero"
+      },
+      "explanations": {
+        "a": "Sampling at the same frequency is insufficient.",
+        "b": "Correct. The sampling frequency must be at least twice the highest frequency for ideal band-limited sampling.",
+        "c": "Half the signal frequency causes aliasing.",
+        "d": "A zero sampling frequency cannot represent the signal."
+      },
+      "correctAnswer": "b",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is the purpose of the Quality Factor (Q) in a notch filter?",
+      "answers": {
+        "a": "To control the notch bandwidth",
+        "b": "To increase the sampling frequency",
+        "c": "To generate input noise",
+        "d": "To measure signal amplitude"
+      },
+      "explanations": {
+        "a": "Correct. Q determines the selectivity and bandwidth of the notch filter.",
+        "b": "Sampling frequency is a separate parameter.",
+        "c": "Noise generation is not the purpose of Q.",
+        "d": "Signal amplitude is measured separately."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is the target notch frequency in this experiment?",
+      "answers": {
+        "a": "10 Hz",
+        "b": "25 Hz",
+        "c": "50 Hz",
+        "d": "100 Hz"
+      },
+      "explanations": {
+        "a": "10 Hz may be used as a desired signal frequency.",
+        "b": "25 Hz is not the target interference frequency.",
+        "c": "Correct. The experiment is designed to suppress 50 Hz interference.",
+        "d": "100 Hz is the second harmonic of 50 Hz."
+      },
+      "correctAnswer": "c",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What does a frequency response graph show?",
+      "answers": {
+        "a": "Filter behavior at different frequencies",
+        "b": "Only the time duration of a signal",
+        "c": "Only the input voltage",
+        "d": "The number of samples stored"
+      },
+      "explanations": {
+        "a": "Correct. Frequency response shows how a filter affects different frequencies.",
+        "b": "Time duration is not the primary information in a frequency response graph.",
+        "c": "Input voltage alone does not describe frequency response.",
+        "d": "Sample count is not the frequency response."
+      },
+      "correctAnswer": "a",
+      "difficulty": "beginner"
+    },
+    {
+      "question": "What is the expected result after applying a properly designed 50 Hz notch filter?",
+      "answers": {
+        "a": "50 Hz interference is attenuated",
+        "b": "All frequencies are removed",
+        "c": "Sampling frequency becomes zero",
+        "d": "The input signal disappears completely"
+      },
+      "explanations": {
+        "a": "Correct. The filter attenuates the unwanted 50 Hz component while preserving other useful components as much as possible.",
+        "b": "A notch filter does not remove all frequencies.",
+        "c": "Filtering does not change the sampling frequency.",
+        "d": "The purpose is not to eliminate the entire input signal."
+      },
+      "correctAnswer": "a",
       "difficulty": "beginner"
     }
   ]

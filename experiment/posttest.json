@@ -1,39 +1,176 @@
+
 {
   "version": 2.0,
   "questions": [
     {
-      "question": "This is a Sample Question 1?",
+      "question": "What is the main purpose of a digital notch filter in this experiment?",
       "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
+        "a": "To amplify all signal frequencies",
+        "b": "To attenuate the 50 Hz interference",
+        "c": "To increase the sampling rate",
+        "d": "To remove the entire input signal"
       },
       "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
+        "a": "A notch filter does not amplify all frequencies.",
+        "b": "Correct. The filter suppresses the unwanted 50 Hz component.",
+        "c": "Sampling rate is independent of the filtering operation.",
+        "d": "The objective is to preserve the useful signal."
       },
-      "correctAnswer": "a",
-      "difficulty": "beginner"
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
     },
     {
-      "question": "This is a Sample Question 2?",
+      "question": "In this experiment, what sampling frequency is used as the initial setting?",
       "answers": {
-        "a": "answer1",
-        "b": "answer2",
-        "c": "answer3",
-        "d": "answer4"
+        "a": "100 Hz",
+        "b": "500 Hz",
+        "c": "1000 Hz",
+        "d": "2000 Hz"
       },
       "explanations": {
-        "a": "Explanation 1  <a href='www.google.com'>here</a>",
-        "b": "Explanation 2",
-        "c": "Explanation 2",
-        "d": "Explanation 2"
+        "a": "100 Hz is not the selected initial setting.",
+        "b": "500 Hz is not the selected initial setting.",
+        "c": "Correct. The initial sampling frequency is 1000 Hz.",
+        "d": "2000 Hz is not the selected initial setting."
       },
       "correctAnswer": "c",
-      "difficulty": "beginner"
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What is the approximate normalized angular frequency for a 50 Hz notch at a sampling frequency of 1000 Hz?",
+      "answers": {
+        "a": "0.314 rad/sample",
+        "b": "1.570 rad/sample",
+        "c": "3.142 rad/sample",
+        "d": "6.283 rad/sample"
+      },
+      "explanations": {
+        "a": "Correct. Using omega0 = 2*pi*f0/fs gives approximately 0.314 rad/sample.",
+        "b": "This value is five times the correct normalized frequency.",
+        "c": "This value corresponds to pi rad/sample.",
+        "d": "This value corresponds to 2*pi rad/sample."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What is the effect of increasing the quality factor Q?",
+      "answers": {
+        "a": "The notch becomes wider",
+        "b": "The notch becomes narrower",
+        "c": "The sampling frequency becomes zero",
+        "d": "The filter stops working"
+      },
+      "explanations": {
+        "a": "A higher Q generally produces a narrower notch.",
+        "b": "Correct. Increasing Q reduces the notch bandwidth.",
+        "c": "Q does not control sampling frequency.",
+        "d": "Increasing Q does not automatically stop the filter."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Which component is primarily responsible for the notch in the filter frequency response?",
+      "answers": {
+        "a": "Poles only",
+        "b": "Zeros placed at the target frequency",
+        "c": "Sampling noise",
+        "d": "Signal amplitude"
+      },
+      "explanations": {
+        "a": "Poles influence the response and bandwidth, but zeros create the frequency rejection.",
+        "b": "Correct. Zeros at the target frequency produce strong attenuation.",
+        "c": "Sampling noise does not create the designed notch.",
+        "d": "Signal amplitude does not determine notch location."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Why are poles placed inside the unit circle in a stable IIR filter?",
+      "answers": {
+        "a": "To ensure filter stability",
+        "b": "To increase input noise",
+        "c": "To remove the sampling process",
+        "d": "To increase the signal frequency"
+      },
+      "explanations": {
+        "a": "Correct. Poles inside the unit circle ensure stability for a causal IIR filter.",
+        "b": "Pole placement is not intended to increase noise.",
+        "c": "Sampling is still required.",
+        "d": "Poles do not increase the input signal frequency."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Which graph is most useful for observing attenuation at 50 Hz?",
+      "answers": {
+        "a": "Time-domain waveform only",
+        "b": "Frequency response magnitude plot",
+        "c": "Temperature graph",
+        "d": "Amplitude histogram only"
+      },
+      "explanations": {
+        "a": "A waveform shows signal variation over time but not the frequency response directly.",
+        "b": "Correct. The magnitude response shows attenuation around 50 Hz.",
+        "c": "Temperature is unrelated to the filter frequency response.",
+        "d": "A histogram does not directly show frequency attenuation."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "What happens when the input signal contains a 50 Hz interference component and the notch filter is applied correctly?",
+      "answers": {
+        "a": "The 50 Hz component is attenuated",
+        "b": "The 10 Hz desired component must also disappear",
+        "c": "All frequencies are amplified",
+        "d": "The sampling frequency doubles"
+      },
+      "explanations": {
+        "a": "Correct. The filter attenuates the unwanted component near 50 Hz.",
+        "b": "A properly designed narrow notch should preserve the desired 10 Hz component as much as possible.",
+        "c": "A notch filter is not an all-frequency amplifier.",
+        "d": "Filtering does not double the sampling frequency."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "For a notch frequency of 50 Hz and Q = 30, what is the approximate bandwidth?",
+      "answers": {
+        "a": "0.6 Hz",
+        "b": "1.67 Hz",
+        "c": "30 Hz",
+        "d": "50 Hz"
+      },
+      "explanations": {
+        "a": "Incorrect. 0.6 Hz is not the correct bandwidth for these parameters.",
+        "b": "Correct. Using BW = f0/Q = 50/30 gives an approximate bandwidth of 1.67 Hz.",
+        "c": "30 is the quality factor, not the bandwidth.",
+        "d": "50 Hz is the notch center frequency, not the bandwidth."
+      },
+      "correctAnswer": "b",
+      "difficulty": "intermediate"
+    },
+    {
+      "question": "Which measurement can help evaluate the effectiveness of 50 Hz interference removal?",
+      "answers": {
+        "a": "Attenuation of the 50 Hz spectral component",
+        "b": "Number of HTML files",
+        "c": "Keyboard response time",
+        "d": "Screen brightness"
+      },
+      "explanations": {
+        "a": "Correct. Comparing the 50 Hz spectral component before and after filtering evaluates suppression.",
+        "b": "HTML file count does not measure filter performance.",
+        "c": "Keyboard response time is unrelated to filtering.",
+        "d": "Screen brightness does not measure signal attenuation."
+      },
+      "correctAnswer": "a",
+      "difficulty": "intermediate"
     }
   ]
 }
