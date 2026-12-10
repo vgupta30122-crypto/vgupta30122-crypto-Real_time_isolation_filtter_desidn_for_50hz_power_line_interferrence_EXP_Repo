@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Digital Notch Filter Design — Virtual Laboratory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Raleway:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/simulation.css">
+</head>
+<body>
+  <!-- Top Academic Virtual Labs Header (White + 8px #ff6600 bottom border) -->
+  <header class="vlabs-header">
+    <div class="header-left">
+      <button type="button" id="sidebar-toggle-btn" class="sidebar-toggle-btn" aria-label="Toggle Navigation">&#9776;</button>
+      <a href="https://www.vlab.co.in" target="_blank" rel="noopener noreferrer" class="brand-logo-link" title="Virtual Labs">
+        <img src="assets/images/vlabs-color-small-moe.jpg" alt="Virtual Labs Logo" class="vlabs-logo">
+      </a>
+      <div class="header-title-block">
+        <div class="brand-super">IIT Roorkee Virtual Labs Reference &bull; Biomedical &amp; Digital Signal Processing Lab</div>
+        <h1 class="brand-title">Real-Time Digital Notch Filter Design for 50 Hz Power-Line Interference Removal</h1>
+      </div>
+    </div>
+    <div class="header-right">
+      <button type="button" class="v-pill-btn" data-jump-sec="sec-simulation">Simulation</button>
+      <button type="button" class="v-pill-btn" data-jump-sec="sec-feedback">Feedback</button>
+    </div>
+  </header>
+
+  <!-- Breadcrumb Bar -->
+  <div class="breadcrumb-bar">
+    <div class="breadcrumb-trail">
+      <span>Electronics and Communication Engineering</span>
+      <span class="breadcrumb-sep">&rsaquo;</span>
+      <span>Biomedical &amp; Digital Signal Processing Lab</span>
+      <span class="breadcrumb-sep">&rsaquo;</span>
+      <span>Experiments</span>
+      <span class="breadcrumb-sep">&rsaquo;</span>
+      <span id="breadcrumb-current" class="breadcrumb-current">Aim</span>
+    </div>
+    <div id="progress-text" class="progress-inline">1 / 8 sections visited (13%)</div>
+  </div>
+
+  <!-- Main Shell -->
+  <div class="vlabs-shell">
+    <!-- Left Navigation Sidebar (Exact 8 IIT Virtual Labs Items) -->
+    <aside class="vlabs-sidebar" id="vlabs-sidebar" aria-label="Experiment Navigation">
+      <div class="mobile-drawer-head">
+        <span>Experiment Menu</span>
+        <button type="button" id="sidebar-close-btn" class="mobile-drawer-close" aria-label="Close Navigation">&times;</button>
+      </div>
+      <ul class="nav-list">
+        <li class="nav-item"><button type="button" class="nav-btn active"><span class="nav-label">Aim</span><span class="nav-check">&#10003;</span></button></li>
+        <li class="nav-item"><button type="button" class="nav-btn"><span class="nav-label">Theory</span><span class="nav-check"></span></button></li>
+        <li class="nav-item"><button type="button" class="nav-btn"><span class="nav-label">Pretest</span><span class="nav-check"></span></button></li>
+        <li class="nav-item"><button type="button" class="nav-btn"><span class="nav-label">Procedure</span><span class="nav-check"></span></button></li>
+        <li class="nav-item"><button type="button" class="nav-btn"><span class="nav-label">Simulation</span><span class="nav-check"></span></button></li>
+        <li class="nav-item"><button type="button" class="nav-btn"><span class="nav-label">Posttest</span><span class="nav-check"></span></button></li>
+        <li class="nav-item"><button type="button" class="nav-btn"><span class="nav-label">References</span><span class="nav-check"></span></button></li>
+        <li class="nav-item"><button type="button" class="nav-btn"><span class="nav-label">Feedback</span><span class="nav-check"></span></button></li>
+      </ul>
+    </aside>
+
+    <!-- Main Experiment Content -->
+    <main class="vlabs-main">
+
+      <!-- ================================================================
+           1. AIM
+           ================================================================ -->
+      <section class="section-panel active" id="sec-aim">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Aim</div>
+            <h2 class="section-title">Real-Time Digital Notch Filter Design for 50 Hz Power-Line Interference Removal</h2>
+          </div>
+          <button type="button" class="btn btn-primary" data-jump-sec="sec-simulation">Go to Simulation &rarr;</button>
+        </div>
+
+        <div class="callout callout-aim">
+          <strong>Aim:</strong> To design and simulate a real-time second-order IIR digital notch filter that suppresses 50 Hz power-line interference from a contaminated input signal while preserving the useful signal components.
+        </div>
+
+        <p>
+          Low-level biomedical and instrumentation signals (such as ECG, EEG, EMG, and industrial transducer outputs) are frequently corrupted by <strong>50 Hz AC mains interference</strong> via capacitive coupling, magnetic induction, and common-mode ground loops. A programmable digital notch filter selectively attenuates the narrow 50 Hz band without altering adjacent useful signal frequencies.
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-top:0;">Objectives</h3>
+            <ul>
+              <li>Synthesize a discrete-time signal containing a useful sinusoidal component (<span class="mono">f₁</span>), 50 Hz power-line interference, and additive random noise.</li>
+              <li>Calculate exact second-order IIR biquad notch filter coefficients (<span class="mono">b₀, b₁, b₂, a₁, a₂</span>) for selected sampling rates (<span class="mono">250 / 500 / 1000 Hz</span>), centre frequency (<span class="mono">f₀</span>), and quality factor (<span class="mono">Q</span>).</li>
+              <li>Execute sample-by-sample digital filtering in real time using the difference equation.</li>
+              <li>Verify 50 Hz suppression and signal preservation using synchronized waveforms, FFT spectra, frequency response plots, RMS values, and SNR improvement.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0;">Expected Learning Outcomes</h3>
+            <ul style="margin-bottom:0;">
+              <li>Apply the Nyquist sampling theorem (<span class="mono">Fs &gt; 100 Hz</span>) when processing 50 Hz contaminated signals.</li>
+              <li>Explain the z-plane pole-zero geometry of a biquad notch filter and how <span class="mono">Q</span> controls stopband bandwidth (<span class="mono">Δf = f₀ / Q</span>) and transient settling.</li>
+              <li>Quantify filter performance using spectral attenuation in dB, percentage 50 Hz reduction, RMS convergence, and SNR gain.</li>
+              <li>Distinguish between properly tuned and detuned notch filters in practical signal acquisition.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="section-pager">
+          <span></span>
+          <button type="button" class="btn btn-primary" data-nav-dir="next">Next: Theory &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           2. THEORY
+           ================================================================ -->
+      <section class="section-panel" id="sec-theory">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Theory</div>
+            <h2 class="section-title">Theoretical Background &amp; Mathematical Formulation</h2>
+          </div>
+        </div>
+
+        <h3>1. Introduction to 50 Hz Power-Line Interference</h3>
+        <p>
+          Utility AC mains operate at <strong>50 Hz</strong> in India, Europe, and most of Asia. Stray parasitic capacitance between power wiring and sensor leads, magnetic loop pickup, and finite amplifier Common-Mode Rejection Ratio (CMRR) superimpose a 50 Hz sinusoid onto measured signals. The discrete-time input signal sampled at <span class="mono">Fs</span> Hz is modeled as:
+        </p>
+        <div class="math-block">
+          <span class="math-expr">x[n] = A sin(2π f₁ n / Fs) + B sin(2π 50 n / Fs) + noise[n]</span>
+          <span class="math-tag">(Eq. 1)</span>
+        </div>
+        <ul>
+          <li><span class="mono">f₁</span> = useful signal frequency (Hz), e.g., 10 Hz EEG Alpha wave or 2 Hz ECG component; <span class="mono">A</span> = useful amplitude.</li>
+          <li><span class="mono">50 Hz</span> = AC power-line interference frequency; <span class="mono">B</span> = interference amplitude.</li>
+          <li><span class="mono">Fs</span> = sampling frequency (Hz); <span class="mono">noise[n]</span> = additive broadband random noise.</li>
+        </ul>
+
+        <h3>2. Digital Notch Filter &amp; Second-Order IIR Design</h3>
+        <p>
+          A <strong>digital notch filter</strong> is a narrowband band-stop filter that exhibits unity gain (0 dB) in the passbands while producing a deep attenuation null at the target centre frequency <span class="mono">f₀</span>. Unlike analog Twin-T RC networks (which suffer from component tolerances and temperature drift) or high-order FIR filters (which require many taps and introduce large latency), a <strong>second-order IIR biquad filter</strong> achieves sharp selectivity using only five multiply-accumulate operations per sample:
+        </p>
+        <div class="math-block">
+          <span class="math-expr">
+            H(z) = <span class="frac"><span class="num">b₀ + b₁z⁻¹ + b₂z⁻²</span><span class="den">1 + a₁z⁻¹ + a₂z⁻²</span></span>
+          </span>
+          <span class="math-tag">(Eq. 2)</span>
+        </div>
+
+        <h3>3. Filter Coefficient Equations &amp; Difference Equation</h3>
+        <p>
+          Given notch centre frequency <span class="mono">f₀</span>, quality factor <span class="mono">Q</span>, and sampling frequency <span class="mono">Fs</span>, the standard biquad notch parameters are:
+        </p>
+        <div class="math-block">
+          <span class="math-expr">ω₀ = <span class="frac"><span class="num">2π f₀</span><span class="den">Fs</span></span> &nbsp;&nbsp;,&nbsp;&nbsp; α = <span class="frac"><span class="num">sin(ω₀)</span><span class="den">2Q</span></span></span>
+          <span class="math-tag">(Eq. 3)</span>
+        </div>
+        <div class="math-block">
+          <span class="math-expr">
+            b₀ = <span class="frac"><span class="num">1</span><span class="den">1 + α</span></span> , &nbsp;
+            b₁ = <span class="frac"><span class="num">−2 cos(ω₀)</span><span class="den">1 + α</span></span> , &nbsp;
+            b₂ = <span class="frac"><span class="num">1</span><span class="den">1 + α</span></span> , &nbsp;
+            a₁ = <span class="frac"><span class="num">−2 cos(ω₀)</span><span class="den">1 + α</span></span> , &nbsp;
+            a₂ = <span class="frac"><span class="num">1 − α</span><span class="den">1 + α</span></span>
+          </span>
+          <span class="math-tag">(Eq. 4)</span>
+        </div>
+        <p>
+          Converting <span class="mono">H(z)</span> to the time domain produces the real-time sample-by-sample difference equation:
+        </p>
+        <div class="math-block">
+          <span class="math-expr">y[n] = b₀x[n] + b₁x[n−1] + b₂x[n−2] − a₁y[n−1] − a₂y[n−2]</span>
+          <span class="math-tag">(Eq. 5)</span>
+        </div>
+
+        <div class="grid-2">
+          <figure class="diagram-figure">
+            <img src="assets/diagrams/biquad-block-diagram.svg" alt="Second-Order IIR Biquad Notch Filter Block Diagram">
+            <figcaption class="diagram-caption">Fig 1: Direct Form I signal-flow diagram of the 2nd-order IIR biquad notch filter.</figcaption>
+          </figure>
+          <figure class="diagram-figure">
+            <img src="assets/diagrams/z-plane-pole-zero.svg" alt="Z-Plane Pole-Zero Geometry">
+            <figcaption class="diagram-caption">Fig 2: z-plane geometry with conjugate zeros on |z| = 1 at ±ω₀ and stabilizing poles at r = √a₂ &lt; 1.</figcaption>
+          </figure>
+        </div>
+
+        <h3>4. Sampling Frequency (Fs) &amp; Quality Factor (Q-Factor)</h3>
+        <ul>
+          <li><strong>Sampling Frequency &amp; Nyquist Criterion:</strong> To avoid aliasing a 50 Hz interference component, the sampling frequency must strictly satisfy <span class="mono">Fs &gt; 2 × 50 = 100 Hz</span>. Standard rates of <strong>250 Hz, 500 Hz, and 1000 Hz</strong> provide wide spectral margin above Nyquist and crisp time-domain resolution (5 to 20 samples per 50 Hz cycle).</li>
+          <li><strong>Centre Frequency (<span class="mono">f₀</span>) &amp; Q-Factor:</strong> The −3 dB notch bandwidth is <span class="mono">Δf = f₀ / Q</span>. Increasing <span class="mono">Q</span> narrows the stopband around <span class="mono">f₀ = 50 Hz</span> (preserving nearby useful frequencies), while increasing the filter's transient settling time (<span class="mono">τ ≈ Q / (π f₀)</span>).</li>
+        </ul>
+
+        <h3>5. FFT, Frequency Response, RMS &amp; SNR Analysis</h3>
+        <p>
+          Evaluating <span class="mono">H(e^(jω))</span> across <span class="mono">0 ≤ f ≤ Fs/2</span> yields the filter's magnitude frequency response in dB, while the <strong>Fast Fourier Transform (FFT)</strong> reveals spectral peaks at <span class="mono">f₁</span> and 50 Hz before and after filtering. Time-domain energy and signal quality are quantified using steady-state Root Mean Square (RMS) and Signal-to-Noise Ratio (SNR):
+        </p>
+        <div class="math-block">
+          <span class="math-expr">RMS = √( (1/N) Σ x[n]² ) &nbsp;&nbsp;,&nbsp;&nbsp; SNR_dB = 20 log₁₀(RMS_signal / RMS_noise)</span>
+          <span class="math-tag">(Eq. 6)</span>
+        </div>
+
+        <figure class="diagram-figure">
+          <img src="assets/diagrams/notch-frequency-response.svg" alt="Notch Filter Magnitude Frequency Response">
+          <figcaption class="diagram-caption">Fig 3: Idealized magnitude response |H(e^(jω))| showing unity passbands, deep 50 Hz notch, and −3 dB bandwidth Δf = f₀/Q.</figcaption>
+        </figure>
+
+        <div class="section-pager">
+          <button type="button" class="btn" data-nav-dir="prev">&larr; Previous: Aim</button>
+          <button type="button" class="btn btn-primary" data-nav-dir="next">Next: Pretest &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           3. PRETEST
+           ================================================================ -->
+      <section class="section-panel" id="sec-pretest">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Pretest</div>
+            <h2 class="section-title">Pre-Experiment Quiz</h2>
+          </div>
+        </div>
+
+        <p>Select one option for each question and click <strong>Submit Pretest</strong> to view your score and detailed explanations before running the simulation.</p>
+
+        <div id="pretest-summary" style="display:none;"></div>
+        <div id="pretest-container"></div>
+
+        <div class="quiz-actions">
+          <button type="button" id="btn-submit-pretest" class="btn btn-primary">Submit Pretest</button>
+          <button type="button" id="btn-reset-pretest" class="btn">Reset Answers</button>
+        </div>
+
+        <div class="section-pager">
+          <button type="button" class="btn" data-nav-dir="prev">&larr; Previous: Theory</button>
+          <button type="button" class="btn btn-primary" data-nav-dir="next">Next: Procedure &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           4. PROCEDURE
+           ================================================================ -->
+      <section class="section-panel" id="sec-procedure">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Procedure</div>
+            <h2 class="section-title">Step-by-Step Practical Procedure</h2>
+          </div>
+          <button type="button" class="btn btn-primary" data-jump-sec="sec-simulation">Open Simulation &rarr;</button>
+        </div>
+
+        <p>Follow these sequential laboratory steps inside the <strong>Simulation</strong> tab. Each step highlights automatically as you execute it in the simulation workbench.</p>
+
+        <div class="procedure-step" id="proc-step-1">
+          <div class="step-head"><span class="step-title">Step 1: Signal Generation</span><span class="step-badge">Pending</span></div>
+          <p style="margin:0;">In the <strong>Signal Generator</strong> panel, select the useful signal frequency (<span class="mono">f₁</span>), amplitude (<span class="mono">A</span>), and sampling frequency (<span class="mono">Fs = 250 / 500 / 1000 Hz</span>), then click <strong>1. Generate Signal</strong> to plot the clean waveform <span class="mono">s[n]</span>.</p>
+        </div>
+
+        <div class="procedure-step" id="proc-step-2">
+          <div class="step-head"><span class="step-title">Step 2: Adding 50 Hz Interference</span><span class="step-badge">Pending</span></div>
+          <p style="margin:0;">Set the 50 Hz interference amplitude (<span class="mono">B</span>) and optional Gaussian noise (<span class="mono">σ</span>), then click <strong>2. Add 50 Hz Noise</strong> to generate the contaminated waveform <span class="mono">x[n]</span> and compute the pre-filter FFT spectrum.</p>
+        </div>
+
+        <div class="procedure-step" id="proc-step-3">
+          <div class="step-head"><span class="step-title">Step 3: Observe Contaminated Waveform</span><span class="step-badge">Pending</span></div>
+          <p style="margin:0;">Inspect <strong>Graph 2</strong> and notice the 50 Hz sinusoidal ripple riding on top of the useful signal and the corresponding 50 Hz spike in the FFT spectrum.</p>
+        </div>
+
+        <div class="procedure-step" id="proc-step-4">
+          <div class="step-head"><span class="step-title">Step 4: Filter Configuration</span><span class="step-badge">Pending</span></div>
+          <p style="margin:0;">Configure the <strong>IIR Notch Filter</strong> controls: enable the filter, choose notch centre frequency (<span class="mono">f₀ = 45–55 Hz</span>, nominally <span class="mono">50.0 Hz</span>), quality factor (<span class="mono">Q = 5–50</span>), and matching sampling rate <span class="mono">Fs</span>.</p>
+        </div>
+
+        <div class="procedure-step" id="proc-step-5">
+          <div class="step-head"><span class="step-title">Step 5: Filter Coefficient Calculation</span><span class="step-badge">Pending</span></div>
+          <p style="margin-bottom:10px;">Click <strong>3. Design Filter</strong> to calculate the biquad coefficients (<span class="mono">b₀, b₁, b₂, a₁, a₂</span>) and plot the filter magnitude response <span class="mono">|H(e^jω)|</span>. The live computed coefficients appear below:</p>
+          <div class="table-wrap">
+            <table class="academic-table">
+              <thead>
+                <tr><th>Parameter</th><th>Calculated Value</th><th>Mathematical Definition</th></tr>
+              </thead>
+              <tbody id="proc-coeff-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="procedure-step" id="proc-step-6">
+          <div class="step-head"><span class="step-title">Step 6: Applying the Notch Filter &amp; Observing Filtered Output</span><span class="step-badge">Pending</span></div>
+          <p style="margin:0;">Click <strong>4. Apply Filter</strong> (or <strong>Start Simulation</strong> for continuous real-time streaming) to process <span class="mono">x[n]</span> sample by sample using the IIR difference equation and observe the clean signal recovery in <strong>Graph 3</strong>.</p>
+        </div>
+
+        <div class="procedure-step" id="proc-step-7">
+          <div class="step-head"><span class="step-title">Step 7: FFT Frequency Analysis</span><span class="step-badge">Pending</span></div>
+          <p style="margin:0;">Compare the Before vs. After FFT spectra to confirm deep attenuation of the 50 Hz interference peak while preserving the useful component at <span class="mono">f₁</span>.</p>
+        </div>
+
+        <div class="procedure-step" id="proc-step-8">
+          <div class="step-head"><span class="step-title">Step 8: Performance Analysis &amp; Trial Comparison</span><span class="step-badge">Pending</span></div>
+          <p style="margin:0;">Review Input RMS, Output RMS, 50 Hz attenuation (dB), percentage reduction, and SNR improvement. Record multiple trials (<span class="mono">Q = 10, 20, 30</span> and <span class="mono">Fs = 500, 1000 Hz</span>) in the Simulation Trial Log to compare selectivity and attenuation.</p>
+        </div>
+
+        <div class="section-pager">
+          <button type="button" class="btn" data-nav-dir="prev">&larr; Previous: Pretest</button>
+          <button type="button" class="btn btn-primary" data-nav-dir="next">Next: Simulation &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           5. SIMULATION
+           ================================================================ -->
+      <section class="section-panel" id="sec-simulation">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Simulation</div>
+            <h2 class="section-title">Real-Time Digital Notch Filter Simulation</h2>
+          </div>
+          <div class="sim-status-bar">
+            <span class="status-dot ready" id="sim-status-dot"></span>
+            <span id="sim-status-text">Ready</span>
+          </div>
+        </div>
+
+        <!-- Primary Action Toolbar -->
+        <div class="sim-toolbar">
+          <div class="sim-btn-group">
+            <button type="button" id="btn-generate-signal" class="btn btn-primary">1. Generate Signal</button>
+            <button type="button" id="btn-add-noise" class="btn btn-warning">2. Add 50 Hz Noise</button>
+            <button type="button" id="btn-design-filter" class="btn btn-accent">3. Design Filter</button>
+            <button type="button" id="btn-apply-filter" class="btn btn-success">4. Apply Filter</button>
+          </div>
+          <div class="sim-btn-group">
+            <button type="button" id="btn-start-sim" class="btn btn-success">&#9654; Start Simulation</button>
+            <button type="button" id="btn-pause-sim" class="btn" disabled>&#10074;&#10074; Pause Simulation</button>
+            <button type="button" id="btn-reset-exp" class="btn btn-danger">&#8634; Reset</button>
+            <button type="button" id="btn-record-trial" class="btn btn-primary">+ Record Trial</button>
+          </div>
+        </div>
+
+        <!-- Parameter Validation & Warnings -->
+        <div class="sim-alert-area" id="sim-alert-area"></div>
+
+        <!-- Live Numerical KPI Readouts -->
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="metric-label">Sampling / Notch / Q</div>
+            <div class="metric-value" style="font-size:14px;">
+              <span id="readout-fs">500 Hz</span> &bull; <span id="readout-f0">50.0 Hz</span>
+            </div>
+            <div class="metric-sub">Q = <span id="readout-q">20</span></div>
+          </div>
+          <div class="metric-box highlight">
+            <div class="metric-label">50 Hz Attenuation</div>
+            <div class="metric-value" id="readout-atten-db">&mdash;</div>
+            <div class="metric-sub">Reduction: <strong id="readout-red-pct">&mdash;</strong></div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">RMS (Input &rarr; Output)</div>
+            <div class="metric-value" style="font-size:15px;">
+              <span id="readout-input-rms">&mdash;</span> &rarr; <span id="readout-output-rms">&mdash;</span>
+            </div>
+            <div class="metric-sub">Steady-state RMS comparison</div>
+          </div>
+          <div class="metric-box highlight">
+            <div class="metric-label">SNR Improvement</div>
+            <div class="metric-value" id="readout-snr-gain">&mdash;</div>
+            <div class="metric-sub">
+              Before: <span id="readout-snr-before">&mdash;</span> | After: <span id="readout-snr-after">&mdash;</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Simulation Grid -->
+        <div class="sim-layout">
+          <!-- Left Column: Controls & Coefficients -->
+          <div class="sim-controls-col">
+            <div class="control-card">
+              <div class="control-card-title"><span>A. Signal Generator</span></div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Useful Signal Frequency (f₁)</span>
+                  <span class="control-val" id="val-f1">10 Hz</span>
+                </div>
+                <div class="control-row">
+                  <input type="range" id="ctrl-f1-range" min="1" max="100" step="0.5" value="10">
+                  <input type="number" id="ctrl-f1-num" min="1" max="200" step="0.5" value="10">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Useful Signal Amplitude (A)</span>
+                  <span class="control-val" id="val-amp">1.00</span>
+                </div>
+                <div class="control-row">
+                  <input type="range" id="ctrl-amp-range" min="0.1" max="5.0" step="0.1" value="1.0">
+                  <input type="number" id="ctrl-amp-num" min="0.1" max="10.0" step="0.1" value="1.0">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label"><span>Sampling Frequency (Fs)</span></div>
+                <select id="ctrl-fs" class="control-select">
+                  <option value="250">250 Hz (Nyquist = 125 Hz)</option>
+                  <option value="500" selected>500 Hz (Nyquist = 250 Hz)</option>
+                  <option value="1000">1000 Hz (Nyquist = 500 Hz)</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>50 Hz Noise Amplitude (B)</span>
+                  <span class="control-val" id="val-noise50">1.20</span>
+                </div>
+                <div class="control-row">
+                  <input type="range" id="ctrl-noise50-range" min="0" max="5.0" step="0.1" value="1.2">
+                  <input type="number" id="ctrl-noise50-num" min="0" max="10.0" step="0.1" value="1.2">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Random Gaussian Noise (&sigma;)</span>
+                  <span class="control-val" id="val-randnoise">0.12</span>
+                </div>
+                <div class="control-row">
+                  <input type="range" id="ctrl-randnoise-range" min="0" max="1.0" step="0.02" value="0.12">
+                  <input type="number" id="ctrl-randnoise-num" min="0" max="2.0" step="0.02" value="0.12">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label"><span>Signal Presets</span></div>
+                <div class="preset-row">
+                  <button type="button" class="preset-chip" data-preset="eeg-alpha">EEG Alpha (10 Hz)</button>
+                  <button type="button" class="preset-chip" data-preset="ecg-low">ECG Rate (2 Hz)</button>
+                  <button type="button" class="preset-chip" data-preset="emg-high">EMG Band (25 Hz)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-card">
+              <div class="control-card-title"><span>B. Notch Filter Configuration</span></div>
+
+              <div class="control-group">
+                <label class="toggle-switch">
+                  <span>Enable Digital Notch Filter</span>
+                  <input type="checkbox" id="ctrl-filter-enable" checked>
+                </label>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Notch Frequency (f₀)</span>
+                  <span class="control-val" id="val-f0">50.0 Hz</span>
+                </div>
+                <div class="control-row">
+                  <input type="range" id="ctrl-f0-range" min="45" max="55" step="0.1" value="50">
+                  <input type="number" id="ctrl-f0-num" min="45" max="55" step="0.1" value="50">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span>Quality Factor (Q)</span>
+                  <span class="control-val" id="val-q">20</span>
+                </div>
+                <div class="control-row">
+                  <input type="range" id="ctrl-q-range" min="5" max="50" step="1" value="20">
+                  <input type="number" id="ctrl-q-num" min="5" max="50" step="1" value="20">
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label"><span>Filter Sampling Rate (Fs)</span></div>
+                <select id="ctrl-filter-fs" class="control-select">
+                  <option value="250">250 Hz</option>
+                  <option value="500" selected>500 Hz</option>
+                  <option value="1000">1000 Hz</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label"><span>Calculated Filter Coefficients</span></div>
+                <div class="coeff-grid">
+                  <div class="coeff-pill"><span>b₀</span><span id="coeff-b0">&mdash;</span></div>
+                  <div class="coeff-pill"><span>b₁</span><span id="coeff-b1">&mdash;</span></div>
+                  <div class="coeff-pill"><span>b₂</span><span id="coeff-b2">&mdash;</span></div>
+                  <div class="coeff-pill"><span>a₁</span><span id="coeff-a1">&mdash;</span></div>
+                  <div class="coeff-pill"><span>a₂</span><span id="coeff-a2">&mdash;</span></div>
+                  <div class="coeff-pill"><span>Pole r</span><span id="coeff-r">&mdash;</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-card">
+              <div class="control-card-title"><span>Display Window</span></div>
+              <div class="control-group">
+                <div class="control-label"><span>Time-Axis Span</span></div>
+                <select id="ctrl-window-sec" class="control-select">
+                  <option value="0.25">0.25 s (Zoomed 50 Hz Cycles)</option>
+                  <option value="0.5" selected>0.50 s (Standard View)</option>
+                  <option value="1.0">1.00 s (Extended View)</option>
+                  <option value="2.0">2.00 s (Steady-State Window)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label class="toggle-switch">
+                  <span>Show Clean Reference on Output</span>
+                  <input type="checkbox" id="ctrl-clean-overlay" checked>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Waveforms, FFT & Frequency Response -->
+          <div class="charts-stack">
+            <div class="chart-card">
+              <div class="chart-card-head">
+                <h4 class="chart-card-title">Graph 1: Original Clean Input Signal s[n]</h4>
+                <span class="chart-card-sub">s[n] = A sin(2πf₁n/Fs)</span>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="chart-clean"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-card-head">
+                <h4 class="chart-card-title">Graph 2: Noisy Input Signal x[n] (with 50 Hz Interference)</h4>
+                <span class="chart-card-sub">x[n] = s[n] + B sin(2π50n/Fs) + noise[n]</span>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="chart-noisy"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-card-head">
+                <h4 class="chart-card-title">Graph 3: Filtered Output Signal y[n]</h4>
+                <span class="chart-card-sub">y[n] = b₀x[n] + b₁x[n−1] + b₂x[n−2] − a₁y[n−1] − a₂y[n−2]</span>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="chart-filtered"></canvas>
+              </div>
+            </div>
+
+            <div class="fft-grid">
+              <div class="chart-card">
+                <div class="chart-card-head">
+                  <h4 class="chart-card-title">FFT Frequency Spectrum (Before vs. After)</h4>
+                  <span class="chart-card-sub">50 Hz peak attenuation</span>
+                </div>
+                <div class="chart-canvas-wrap tall">
+                  <canvas id="chart-fft"></canvas>
+                </div>
+              </div>
+
+              <div class="chart-card">
+                <div class="chart-card-head">
+                  <h4 class="chart-card-title">Notch Filter Frequency Response |H(e^jω)|</h4>
+                  <span class="chart-card-sub">Magnitude in dB vs. −3 dB cutoff</span>
+                </div>
+                <div class="chart-canvas-wrap tall">
+                  <canvas id="chart-freq-response"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Integrated Trial Observation Log inside Simulation -->
+        <h3>Experimental Trial Log &amp; Comparative Analysis</h3>
+        <div class="sim-toolbar no-print">
+          <div class="sim-btn-group">
+            <button type="button" id="btn-obs-record-current" class="btn btn-primary">+ Record Current Run</button>
+            <button type="button" class="btn btn-accent" data-run-trial="500,50,10">Run Trial: 500 Hz, 50 Hz, Q=10</button>
+            <button type="button" class="btn btn-accent" data-run-trial="500,50,20">Run Trial: 500 Hz, 50 Hz, Q=20</button>
+            <button type="button" class="btn btn-accent" data-run-trial="1000,50,30">Run Trial: 1000 Hz, 50 Hz, Q=30</button>
+          </div>
+          <div class="sim-btn-group">
+            <button type="button" id="btn-obs-export" class="btn">Export CSV</button>
+            <button type="button" id="btn-obs-clear" class="btn btn-danger">Clear Log</button>
+          </div>
+        </div>
+
+        <div id="obs-empty-note" class="callout callout-info">
+          Record your current simulation or run any preset trial above to compare attenuation and SNR gain across sampling frequencies and Q-factors.
+        </div>
+
+        <div class="table-wrap">
+          <table class="academic-table compact-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Fs</th>
+                <th>f₁</th>
+                <th>f₀</th>
+                <th>Q</th>
+                <th>In RMS</th>
+                <th>Out RMS</th>
+                <th>SNR In</th>
+                <th>SNR Out</th>
+                <th>SNR Gain</th>
+                <th>50 Hz Atten.</th>
+                <th>50 Hz Red.</th>
+                <th class="no-print">Action</th>
+              </tr>
+            </thead>
+            <tbody id="obs-table-body"></tbody>
+          </table>
+        </div>
+
+        <div id="obs-analysis-summary"></div>
+
+        <div class="chart-card" style="margin-top:14px;">
+          <div class="chart-card-head">
+            <h4 class="chart-card-title">Recorded Trials Comparison (50 Hz Attenuation &amp; SNR Gain)</h4>
+          </div>
+          <div class="chart-canvas-wrap tall">
+            <canvas id="chart-obs-comparison"></canvas>
+          </div>
+        </div>
+
+        <!-- Integrated Live Simulation Result Summary -->
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:24px;">
+          <h3 style="margin:0;">Live Simulation Performance Summary</h3>
+          <button type="button" id="btn-print-report" class="btn btn-sm no-print">Print Simulation Report</button>
+        </div>
+        <div id="dynamic-result-content" style="margin-top:12px;"></div>
+
+        <div class="section-pager">
+          <button type="button" class="btn" data-nav-dir="prev">&larr; Previous: Procedure</button>
+          <button type="button" class="btn btn-primary" data-nav-dir="next">Next: Posttest &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           6. POSTTEST
+           ================================================================ -->
+      <section class="section-panel" id="sec-posttest">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Posttest</div>
+            <h2 class="section-title">Post-Experiment Evaluation Quiz</h2>
+          </div>
+        </div>
+
+        <p>Evaluate your analytical understanding after running the notch filter simulation. Click <strong>Submit Posttest</strong> to see your final score, correct/incorrect answers, and explanations.</p>
+
+        <div id="posttest-summary" style="display:none;"></div>
+        <div id="posttest-container"></div>
+
+        <div class="quiz-actions">
+          <button type="button" id="btn-submit-posttest" class="btn btn-primary">Submit Posttest</button>
+          <button type="button" id="btn-reset-posttest" class="btn">Reset Answers</button>
+        </div>
+
+        <div class="section-pager">
+          <button type="button" class="btn" data-nav-dir="prev">&larr; Previous: Simulation</button>
+          <button type="button" class="btn btn-primary" data-nav-dir="next">Next: References &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           7. REFERENCES
+           ================================================================ -->
+      <section class="section-panel" id="sec-references">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">References</div>
+            <h2 class="section-title">References &amp; Technical Resources</h2>
+          </div>
+        </div>
+
+        <h3>Virtual Labs Reference</h3>
+        <ol>
+          <li>
+            <strong>IIT Roorkee Virtual Labs — Biomedical Signal Processing Lab:</strong>
+            <em>Application and Usage of Filters on EEG Signal</em>,
+            <a href="https://bsp-iitr.vlabs.ac.in/exp/eeg-filters/index.html" target="_blank" rel="noopener noreferrer">
+              https://bsp-iitr.vlabs.ac.in/exp/eeg-filters/index.html
+            </a>
+            (Theory: <a href="https://bsp-iitr.vlabs.ac.in/exp/eeg-filters/theory.html" target="_blank" rel="noopener noreferrer">theory.html</a>).
+          </li>
+        </ol>
+
+        <h3>Digital Signal Processing Textbooks</h3>
+        <ol start="2">
+          <li>
+            <strong>Alan V. Oppenheim &amp; Ronald W. Schafer</strong>,
+            <em>Discrete-Time Signal Processing</em> (3rd Edition), Pearson Prentice Hall, 2009 — Pole-zero placement of IIR notch filters and Discrete Fourier Transform / FFT analysis.
+          </li>
+          <li>
+            <strong>John G. Proakis &amp; Dimitris G. Manolakis</strong>,
+            <em>Digital Signal Processing: Principles, Algorithms, and Applications</em> (4th Edition), Pearson, 2006 — Sampling theorem, Nyquist criterion, and narrowband IIR bandstop design.
+          </li>
+          <li>
+            <strong>Rangaraj M. Rangayyan</strong>,
+            <em>Biomedical Signal Analysis</em> (2nd Edition), IEEE Press / Wiley, 2015 — Removal of 50/60 Hz power-line interference from ECG, EEG, and EMG waveforms.
+          </li>
+          <li>
+            <strong>John G. Webster (Editor)</strong>,
+            <em>Medical Instrumentation: Application and Design</em> (4th Edition), Wiley, 2009 — Capacitive and inductive power-line interference coupling mechanisms.
+          </li>
+        </ol>
+
+        <h3>IIR Notch Filter Research Papers &amp; Technical Resources</h3>
+        <ol start="6">
+          <li>
+            <strong>Soo-Chang Pei &amp; Chien-Cheng Tseng</strong>,
+            &ldquo;Elimination of AC interference in electrocardiogram using IIR notch filter with transient suppression,&rdquo;
+            <em>IEEE Transactions on Biomedical Engineering</em>, vol. 42, no. 11, pp. 1128–1132, Nov. 1995.
+          </li>
+          <li>
+            <strong>J. C. Huhta &amp; J. G. Webster</strong>,
+            &ldquo;60-Hz interference in electrocardiography,&rdquo;
+            <em>IEEE Transactions on Biomedical Engineering</em>, vol. BME-20, no. 2, pp. 91–101, Mar. 1973.
+          </li>
+          <li>
+            <strong>Robert Bristow-Johnson</strong>,
+            <em>Cookbook Formulae for Audio EQ Biquad Filter Coefficients</em> — Standard second-order IIR biquad notch coefficient equations (<span class="mono">ω₀, α, b₀, b₁, b₂, a₁, a₂</span>).
+          </li>
+        </ol>
+
+        <div class="section-pager">
+          <button type="button" class="btn" data-nav-dir="prev">&larr; Previous: Posttest</button>
+          <button type="button" class="btn btn-primary" data-nav-dir="next">Next: Feedback &rarr;</button>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           8. FEEDBACK
+           ================================================================ -->
+      <section class="section-panel" id="sec-feedback">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Feedback</div>
+            <h2 class="section-title">Student Laboratory Feedback</h2>
+          </div>
+        </div>
+
+        <p>Please share your feedback on the clarity of theory, simulation interactivity, and overall Virtual Lab experience.</p>
+
+        <div id="feedback-status" style="display:none;max-width:680px;margin-bottom:14px;"></div>
+
+        <form id="feedback-form" class="feedback-form" novalidate>
+          <div class="form-field">
+            <label for="fb-name">Student Name <span style="color:#b91c1c;">*</span></label>
+            <input type="text" id="fb-name" placeholder="Enter your full name" required>
+          </div>
+
+          <div class="form-field">
+            <label for="fb-email">Email Address (Optional)</label>
+            <input type="email" id="fb-email" placeholder="student@university.edu">
+          </div>
+
+          <div class="form-field">
+            <label>Overall Experiment Rating <span style="color:#b91c1c;">*</span></label>
+            <div class="rating-group" id="fb-rating-group">
+              <label class="rating-pill"><input type="radio" name="fb-rating" value="5" checked> 5 &mdash; Excellent</label>
+              <label class="rating-pill"><input type="radio" name="fb-rating" value="4"> 4 &mdash; Very Good</label>
+              <label class="rating-pill"><input type="radio" name="fb-rating" value="3"> 3 &mdash; Good</label>
+              <label class="rating-pill"><input type="radio" name="fb-rating" value="2"> 2 &mdash; Fair</label>
+              <label class="rating-pill"><input type="radio" name="fb-rating" value="1"> 1 &mdash; Needs Improvement</label>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="fb-message">Feedback Message <span style="color:#b91c1c;">*</span></label>
+            <textarea id="fb-message" placeholder="Describe your experience with the simulation, waveforms, and theory..." required></textarea>
+          </div>
+
+          <div class="sim-btn-group">
+            <button type="submit" id="btn-submit-feedback" class="btn btn-primary">Submit Feedback</button>
+            <button type="button" id="btn-reset-feedback" class="btn">Clear Form</button>
+          </div>
+        </form>
+
+        <div id="feedback-history" style="max-width:680px;margin-top:18px;"></div>
+
+        <div class="section-pager">
+          <button type="button" class="btn" data-nav-dir="prev">&larr; Previous: References</button>
+          <button type="button" class="btn btn-primary" data-jump-sec="sec-aim">Back to Aim</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Virtual Labs Academic Footer (Matches IIT Roorkee Reference #111111 / #212121) -->
+  <footer class="vlabs-footer">
+    <div class="vlabs-footer-main">
+      <div>
+        <div class="vlabs-footer-sect-name">Community Links</div>
+        <ul class="vlabs-footer-list">
+          <li><a href="https://www.sakshat.ac.in/" target="_blank" rel="noopener noreferrer">Sakshat Portal</a></li>
+          <li><a href="https://outreach.vlabs.ac.in/" target="_blank" rel="noopener noreferrer">Outreach Portal</a></li>
+          <li><a href="https://www.vlab.co.in/faq" target="_blank" rel="noopener noreferrer">FAQ: Virtual Labs</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="vlabs-footer-sect-name">Experiment Details</div>
+        <ul class="vlabs-footer-list">
+          <li><strong>Experiment:</strong> Digital Notch Filter (50 Hz)</li>
+          <li><strong>Architecture:</strong> 2nd-Order IIR Biquad + Radix-2 FFT</li>
+          <li><strong>Reference Platform:</strong> <a href="https://bsp-iitr.vlabs.ac.in/exp/eeg-filters/index.html" target="_blank" rel="noopener noreferrer">IIT Roorkee Virtual Labs</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="vlabs-footer-sect-name">Contact &amp; Institute Info</div>
+        <ul class="vlabs-footer-list">
+          <li>Biomedical &amp; Digital Signal Processing Lab</li>
+          <li>UI/UX Reference: IIT Roorkee Virtual Labs</li>
+          <li>Virtual Labs Portal: <a href="https://www.vlab.co.in" target="_blank" rel="noopener noreferrer">www.vlab.co.in</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="vlabs-footer-bottom">
+      Real-Time Digital Notch Filter Virtual Lab &bull; Structured after <a href="https://bsp-iitr.vlabs.ac.in/exp/eeg-filters/index.html" target="_blank" rel="noopener noreferrer">IIT Roorkee Virtual Labs</a>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/vendor/chart.umd.min.js"></script>
+  <script src="js/signal-generator.js"></script>
+  <script src="js/notch-filter.js"></script>
+  <script src="js/fft.js"></script>
+  <script src="js/calculations.js"></script>
+  <script src="js/visualization.js"></script>
+  <script src="js/experiment.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

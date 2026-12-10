@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Notch Filter Magnitude Frequency Response Showing f0 and -3 dB Bandwidth">
+  <style>
+    .title { font-family: 'Segoe UI', Arial, sans-serif; font-size: 14px; font-weight: 600; fill: #0f172a; }
+    .axis { stroke: #475569; stroke-width: 1.5; }
+    .grid { stroke: #e2e8f0; stroke-width: 1; }
+    .label { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5px; fill: #334155; }
+    .curve { fill: none; stroke: #0f3b6c; stroke-width: 2.5; }
+    .dash { stroke: #dc2626; stroke-width: 1.3; stroke-dasharray: 4 4; }
+    .bw { stroke: #0284c7; stroke-width: 1.6; }
+  </style>
+  <rect x="4" y="4" width="632" height="272" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="320" y="25" text-anchor="middle" class="title">Notch Filter Magnitude Response |H(e^(jω))| vs. Frequency</text>
+
+  <!-- Grid -->
+  <line x1="70" y1="60" x2="590" y2="60" class="grid"/>
+  <line x1="70" y1="95" x2="590" y2="95" class="grid"/>
+  <line x1="70" y1="225" x2="590" y2="225" class="axis"/>
+  <line x1="70" y1="45" x2="70" y2="225" class="axis"/>
+
+  <!-- Labels -->
+  <text x="62" y="64" text-anchor="end" class="label">0 dB</text>
+  <text x="62" y="99" text-anchor="end" class="label">-3 dB</text>
+  <text x="62" y="225" text-anchor="end" class="label">-∞ dB</text>
+  <text x="330" y="256" text-anchor="middle" class="label">Frequency f (Hz)</text>
+
+  <!-- Notch Curve centered at x=250 (50 Hz) -->
+  <path d="M 70 61 L 195 62 C 220 63, 232 72, 238 95 C 244 130, 248 180, 250 222 C 252 180, 256 130, 262 95 C 268 72, 280 63, 305 62 L 590 61" class="curve"/>
+
+  <!-- f0 marker -->
+  <line x1="250" y1="50" x2="250" y2="225" class="dash"/>
+  <text x="250" y="240" text-anchor="middle" class="label" fill="#dc2626" font-weight="700">f₀ = 50 Hz</text>
+
+  <!-- -3 dB bandwidth marker -->
+  <line x1="238" y1="95" x2="262" y2="95" class="bw"/>
+  <line x1="238" y1="95" x2="238" y2="225" stroke="#0284c7" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="262" y1="95" x2="262" y2="225" stroke="#0284c7" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="345" y="102" class="label" fill="#0284c7" font-weight="600">Δf = f₀ / Q  (-3 dB Bandwidth)</text>
+  <line x1="265" y1="98" x2="340" y2="98" stroke="#0284c7" stroke-width="1.2"/>
+
+  <!-- Nyquist -->
+  <text x="585" y="240" text-anchor="end" class="label">Fs / 2 (Nyquist)</text>
+</svg>

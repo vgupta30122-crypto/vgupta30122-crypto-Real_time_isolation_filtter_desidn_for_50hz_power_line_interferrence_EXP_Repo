@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" role="img" aria-label="Direct Form I Second-Order IIR Biquad Notch Filter Block Diagram">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f3b6c"/>
+    </marker>
+    <style>
+      .label { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; fill: #1e293b; font-weight: 600; }
+      .sub { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #475569; }
+      .math { font-family: 'Cambria Math', Georgia, serif; font-size: 14px; fill: #0f3b6c; font-style: italic; font-weight: 700; }
+      .box { fill: #f8fafc; stroke: #0f3b6c; stroke-width: 1.8; rx: 5; }
+      .gain { fill: #e8f1fb; stroke: #1a56a0; stroke-width: 1.6; }
+      .sum { fill: #ffffff; stroke: #0f3b6c; stroke-width: 2; }
+      .wire { stroke: #0f3b6c; stroke-width: 1.7; fill: none; marker-end: url(#arrow); }
+      .line { stroke: #0f3b6c; stroke-width: 1.7; fill: none; }
+      .node { fill: #0f3b6c; }
+    </style>
+  </defs>
+
+  <rect x="4" y="4" width="812" height="292" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="410" y="26" text-anchor="middle" class="label">Second-Order IIR Biquad Notch Filter (Direct Form I Structure)</text>
+
+  <!-- Input x[n] -->
+  <text x="24" y="64" class="math">x[n]</text>
+  <line x1="60" y1="60" x2="178" y2="60" class="wire"/>
+  <circle cx="105" cy="60" r="3.5" class="node"/>
+
+  <!-- Feedforward b0 -->
+  <polygon points="182,45 224,60 182,75" class="gain"/>
+  <text x="197" y="64" text-anchor="middle" class="math">b₀</text>
+  <line x1="224" y1="60" x2="394" y2="60" class="wire"/>
+
+  <!-- Input delays z^-1 -->
+  <line x1="105" y1="60" x2="105" y2="105" class="wire"/>
+  <rect x="83" y="109" width="44" height="30" class="box"/>
+  <text x="105" y="129" text-anchor="middle" class="math">z⁻¹</text>
+
+  <line x1="105" y1="139" x2="105" y2="155" class="line"/>
+  <circle cx="105" cy="155" r="3.5" class="node"/>
+  <text x="58" y="159" class="sub">x[n-1]</text>
+  <line x1="105" y1="155" x2="178" y2="155" class="wire"/>
+  <polygon points="182,140 224,155 182,170" class="gain"/>
+  <text x="197" y="159" text-anchor="middle" class="math">b₁</text>
+  <line x1="224" y1="155" x2="398" y2="155" class="line"/>
+  <line x1="398" y1="155" x2="407" y2="75" class="wire"/>
+
+  <!-- Second input delay -->
+  <line x1="105" y1="155" x2="105" y2="195" class="wire"/>
+  <rect x="83" y="199" width="44" height="30" class="box"/>
+  <text x="105" y="219" text-anchor="middle" class="math">z⁻¹</text>
+
+  <line x1="105" y1="229" x2="105" y2="250" class="line"/>
+  <text x="58" y="254" class="sub">x[n-2]</text>
+  <line x1="105" y1="250" x2="178" y2="250" class="wire"/>
+  <polygon points="182,235 224,250 182,265" class="gain"/>
+  <text x="197" y="254" text-anchor="middle" class="math">b₂</text>
+  <line x1="224" y1="250" x2="410" y2="250" class="line"/>
+  <line x1="410" y1="250" x2="410" y2="79" class="wire"/>
+
+  <!-- Summing junction -->
+  <circle cx="410" cy="60" r="16" class="sum"/>
+  <text x="410" y="65" text-anchor="middle" class="label">+</text>
+
+  <!-- Output y[n] -->
+  <line x1="426" y1="60" x2="752" y2="60" class="wire"/>
+  <circle cx="705" cy="60" r="3.5" class="node"/>
+  <text x="762" y="64" class="math">y[n]</text>
+
+  <!-- Output delays z^-1 -->
+  <line x1="705" y1="60" x2="705" y2="105" class="wire"/>
+  <rect x="683" y="109" width="44" height="30" class="box"/>
+  <text x="705" y="129" text-anchor="middle" class="math">z⁻¹</text>
+
+  <line x1="705" y1="139" x2="705" y2="155" class="line"/>
+  <circle cx="705" cy="155" r="3.5" class="node"/>
+  <text x="716" y="159" class="sub">y[n-1]</text>
+  <line x1="705" y1="155" x2="628" y2="155" class="wire"/>
+  <polygon points="624,140 582,155 624,170" class="gain"/>
+  <text x="609" y="159" text-anchor="middle" class="math">-a₁</text>
+  <line x1="582" y1="155" x2="422" y2="155" class="line"/>
+  <line x1="422" y1="155" x2="415" y2="75" class="wire"/>
+
+  <!-- Second output delay -->
+  <line x1="705" y1="155" x2="705" y2="195" class="wire"/>
+  <rect x="683" y="199" width="44" height="30" class="box"/>
+  <text x="705" y="219" text-anchor="middle" class="math">z⁻¹</text>
+
+  <line x1="705" y1="229" x2="705" y2="250" class="line"/>
+  <text x="716" y="254" class="sub">y[n-2]</text>
+  <line x1="705" y1="250" x2="628" y2="250" class="wire"/>
+  <polygon points="624,235 582,250 624,265" class="gain"/>
+  <text x="609" y="254" text-anchor="middle" class="math">-a₂</text>
+  <line x1="582" y1="250" x2="430" y2="250" class="line"/>
+  <line x1="430" y1="250" x2="420" y2="75" class="wire"/>
+
+  <!-- Difference equation footer -->
+  <text x="410" y="284" text-anchor="middle" class="sub">Difference Equation: y[n] = b₀x[n] + b₁x[n-1] + b₂x[n-2] - a₁y[n-1] - a₂y[n-2]</text>
+</svg>
